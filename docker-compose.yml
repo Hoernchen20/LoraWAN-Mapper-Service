@@ -1,0 +1,20 @@
+version: "3.8"
+
+# Local test setup: Postgres + Mosquitto (unencrypted, anonymous) for
+# `rebar3 shell` against config/sys.config.dev. Not a production setup.
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: lorawan_mapper
+      POSTGRES_USER: lorawan_mapper
+      POSTGRES_PASSWORD: changeme
+    ports:
+      - "5432:5432"
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto.conf:/mosquitto/config/mosquitto.conf:ro

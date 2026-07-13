@@ -1,0 +1,41 @@
+%% emqtt's optional QUIC transport (quicer -> snabbkaffe) does not compile on
+%% recent OTP releases (snabbkaffe's `-type maybe(A) :: ...` clashes with the
+%% `maybe` keyword enabled by default since OTP 25+). We only need plain
+%% TCP/TLS MQTT, so QUIC support is disabled before deps are fetched/built.
+os:putenv("BUILD_WITHOUT_QUIC", "1"),
+
+[
+    {minimum_otp_vsn, "27"},
+
+    {erl_opts, [debug_info]},
+
+    {deps, [
+        {epgsql, "4.7.1"},
+        {emqtt, {git, "https://github.com/emqx/emqtt.git", {tag, "1.11.0"}}}
+    ]},
+
+    {shell, [
+        {config, "config/sys.config"},
+        {apps, [lorawan_mapper]}
+    ]},
+
+    {relx, [
+        {release, {lorawan_mapper, "0.1.0"}, [lorawan_mapper, sasl]},
+        {sys_config, "config/sys.config"},
+        {vm_args, "config/vm.args"},
+        {dev_mode, true},
+        {include_erts, false},
+        {extended_start_script, true}
+    ]},
+
+    {profiles, [
+        {prod, [
+            {relx, [{dev_mode, false}, {include_erts, true}]}
+        ]},
+        {test, [
+            {erl_opts, [nowarn_export_all]}
+        ]}
+    ]},
+
+    {dialyzer, [{warnings, [no_unknown]}]}
+].

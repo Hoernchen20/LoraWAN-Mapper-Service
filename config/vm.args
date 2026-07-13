@@ -1,0 +1,5 @@
+-name lorawan_mapper@127.0.0.1
+-setcookie lorawan_mapper_cookie
+-heart
++K true
++A 16

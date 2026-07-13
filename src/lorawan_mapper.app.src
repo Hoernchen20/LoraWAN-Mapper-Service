@@ -1,0 +1,19 @@
+{application, lorawan_mapper, [
+    {description, "Receives LoRaWAN Mapper GPS-tracker uplinks via MQTT (ChirpStack), verifies them and stores position/RSSI in Postgres"},
+    {vsn, "0.1.0"},
+    {registered, [lorawan_mapper_sup, lorawan_mapper_db, lorawan_mapper_mqtt]},
+    {mod, {lorawan_mapper_app, []}},
+    {applications, [
+        kernel,
+        stdlib,
+        sasl,
+        crypto,
+        ssl,
+        epgsql,
+        emqtt
+    ]},
+    {env, []},
+    {modules, []},
+    {licenses, ["Apache-2.0"]},
+    {links, []}
+]}.

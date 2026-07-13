@@ -1,0 +1,43 @@
+%% Configuration for the local test setup from docker-compose.yml
+%% (Mosquitto without TLS on 1883, Postgres as in the compose file).
+%% Usage: rebar3 shell --config config/sys.config.dev
+[
+    {lorawan_mapper, [
+
+        {mqtt, #{
+            host => "localhost",
+            port => 1883,
+            ssl => false,
+            username => <<>>,
+            password => <<>>,
+            client_id => <<"lorawan_mapper">>,
+            topic => <<"application/+/device/+/event/up">>,
+            qos => 1
+        }},
+
+        {fport_codecs, #{
+            2 => lorawan_mapper_codec_gps_tracker
+        }},
+
+        {postgres, #{
+            host => "localhost",
+            port => 5432,
+            database => "lorawan_mapper",
+            username => "lorawan_mapper",
+            password => "changeme",
+            ssl => false,
+            reconnect_interval_ms => 5000
+        }}
+    ]},
+
+    {kernel, [
+        {logger_level, info},
+        {logger, [
+            {handler, default, logger_std_h, #{
+                formatter => {logger_formatter, #{
+                    template => [time, " ", level, " ", mfa, " ", msg, "\n"]
+                }}
+            }}
+        ]}
+    ]}
+].
